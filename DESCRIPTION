@@ -1,0 +1,31 @@
+Type: Package
+Package: T3Cache
+Title: One Shared, Database-Partitioned Cache for Triticeae Toolbox Data
+Version: 0.1.0
+Authors@R:
+    person("Jannink", "Jean-Luc", , "jeanluc.work@gmail.com",
+      role = c("aut", "cre"),
+      comment = c(ORCID = "0000-0003-4849-628X"))
+Description: The cache primitives shared by every project that reads a
+    Triticeae Toolbox (T3) Breedbase instance: one per-user cache root,
+    partitioned by database so that DbIds from the wheat, barley and oat
+    instances can never collide; request-keyed entries whose file name is a
+    hash of the request and whose sidecar carries the request itself, so a
+    rebuild can say which setting changed; a hash that does not change when R
+    does; atomic writes; and cross-process locks. It holds no knowledge of
+    genotypes, phenotypes or BrAPI: 'T3GenoTools' and 'T3BrapiHelpers' both
+    import it, which is what makes their caches the same cache.
+License: MIT + file LICENSE
+URL: https://github.com/jeanlucj/T3Cache
+Depends:
+    R (>= 4.1)
+Imports:
+    tools,
+    utils
+Suggests:
+    testthat (>= 3.0.0),
+    withr
+Config/testthat/edition: 3
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.0
